@@ -1,0 +1,13 @@
+{
+  "description": "Made-up sample data for a fictional store. Not real orders or customers.",
+  "orders": {
+    "1001": { "status": "shipped", "carrier": "UPS", "tracking": "TRK-1001", "total_cents": 4599 },
+    "1002": { "status": "processing", "total_cents": 12000 },
+    "1003": { "status": "delivered", "delivered_on": "2026-11-28", "total_cents": 1999 },
+    "1004": { "status": "cancelled", "total_cents": 3250, "refund_cents": 3250 }
+  },
+  "policies": {
+    "returns": "Items can be returned within 30 days of delivery.",
+    "shipping": "Standard shipping takes 3-5 business days."
+  }
+}

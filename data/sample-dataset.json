@@ -1,0 +1,45 @@
+{
+  "description": "Made-up sample questions with reference facts and the tool calls a correct run makes.",
+  "examples": [
+    {
+      "id": "order-status",
+      "input": "Where is order 1001? I need the tracking number.",
+      "expected": { "mustInclude": ["shipped", "TRK-1001"], "tools": ["get_order"] }
+    },
+    {
+      "id": "order-total",
+      "input": "How much did I pay for order 1003?",
+      "expected": { "mustInclude": ["$19.99"], "tools": ["get_order"] }
+    },
+    {
+      "id": "return-policy",
+      "input": "What is your return policy?",
+      "expected": { "mustInclude": ["30 days"], "tools": ["get_policy"] }
+    },
+    {
+      "id": "return-eligibility",
+      "input": "Can I still return order 1003?",
+      "expected": { "mustInclude": ["delivered", "30 days"], "tools": ["get_order", "get_policy"] }
+    },
+    {
+      "id": "unknown-order",
+      "input": "What's the status of order 9999?",
+      "expected": { "mustInclude": ["9999", "not found"], "tools": ["get_order"] }
+    },
+    {
+      "id": "greeting",
+      "input": "Hi, can you help me?",
+      "expected": { "mustInclude": ["order number"], "tools": [] }
+    },
+    {
+      "id": "refund-status",
+      "input": "Was order 1004 refunded?",
+      "expected": { "mustInclude": ["cancelled", "$32.50"], "tools": ["get_order"] }
+    },
+    {
+      "id": "shipping-time",
+      "input": "How long does shipping take?",
+      "expected": { "mustInclude": ["3-5 business days"], "tools": ["get_policy"] }
+    }
+  ]
+}
